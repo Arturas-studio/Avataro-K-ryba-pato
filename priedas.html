@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priedas: Unikalaus veido kūrimas | Super herojų pasaulis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #1e1b4b 0%, #4c1d95 30%, #7c3aed 60%, #a78bfa 85%, #c4b5fd 100%);
+            z-index: -2;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(233, 69, 96, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .container { max-width: 880px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e9d5ff;
+            text-decoration: none;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(196, 181, 253, 0.5);
+            transition: all 0.2s;
+        }
+        .back-link:hover { color: #fff; background: rgba(124, 58, 237, 0.6); border-color: #c4b5fd; }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 #1e1b4b, 4px 4px 0 #7c3aed;
+        }
+        .subtitle { color: #e9d5ff; margin-bottom: 32px; font-weight: 700; }
+
+        .step {
+            background: linear-gradient(145deg, rgba(167, 139, 250, 0.25) 0%, rgba(30, 27, 75, 0.5) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #1e1b4b, 0 6px 0 0 #1e1b4b, 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .step h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin: 0 0 12px 0;
+            text-shadow: 2px 2px 0 #1e1b4b;
+        }
+        .step p { color: #e9d5ff; margin: 0 0 18px 0; line-height: 1.6; font-weight: 700; }
+
+        .screenshot-box {
+            position: relative;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid rgba(251, 191, 36, 0.5);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.2), 0 4px 20px rgba(0,0,0,0.25);
+        }
+        .screenshot-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            background: #1e1b4b;
+        }
+        .screenshot-placeholder {
+            width: 100%;
+            min-height: 280px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.3) 0%, rgba(30, 27, 75, 0.6) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c4b5fd;
+            font-style: italic;
+            padding: 24px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .arrow-callout {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #1a0a2e, 0 6px 24px rgba(239, 68, 68, 0.6);
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .arrow-callout .arrow-icon { width: 28px; height: 28px; flex-shrink: 0; }
+        .arrow-callout.top-left { top: 16px; left: 16px; }
+        .arrow-callout.top-right { top: 16px; right: 16px; }
+        .arrow-callout.bottom-left { bottom: 16px; left: 16px; }
+        .arrow-callout.bottom-right { bottom: 16px; right: 16px; }
+        .arrow-callout.mid-left { top: 50%; left: 16px; transform: translateY(-50%); }
+        .arrow-callout.mid-right { top: 50%; right: 16px; transform: translateY(-50%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Grįžti į vadovą</a>
+        <h1>Priedas: Unikalaus veido kūrimas</h1>
+        <p class="subtitle">Naudokite ChatGPT (DALL-E) arba Midjourney, tada įkelkite veidą į HeyGen ar D-ID.</p>
+
+        <div class="step">
+            <h2>Žingsnis 1: Parašykite užklausą</h2>
+            <p>Įveskite komandą, pvz.: <em>„Sukurk realistišką, draugiškai besišypsančio herojaus portretą, žiūrinčio tiesiai į kamerą, tinkančio vaikų edukacijai“</em>. Rodyklė rodo, kur įvesti tekstą.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją su įvesta užklausa ir gautu paveikslėliu. Rodyklė nurodo įvedimo lauką.</div>
+                <div class="arrow-callout bottom-left">
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    Įveskite užklausą čia
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

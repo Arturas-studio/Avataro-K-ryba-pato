@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeyGen – Instrukcijos | Super herojų pasaulis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #1a0a2e 0%, #0f3460 40%, #1e3a8a 70%, #2563eb 100%);
+            z-index: -2;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 70% 30%, rgba(251, 191, 36, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(239, 68, 68, 0.12) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .container { max-width: 880px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #93c5fd;
+            text-decoration: none;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            background: rgba(26, 10, 46, 0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(147, 197, 253, 0.4);
+            transition: all 0.2s;
+        }
+        .back-link:hover { color: #fff; background: rgba(37, 99, 235, 0.5); border-color: #60a5fa; }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 #1a0a2e, 4px 4px 0 #2563eb;
+        }
+        .subtitle { color: #bfdbfe; margin-bottom: 28px; font-weight: 700; }
+        .ext-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e94560, #ff6b35);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #1a0a2e, 0 6px 24px rgba(233, 69, 96, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ext-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1a0a2e, 0 8px 28px rgba(233, 69, 96, 0.6);
+        }
+
+        .step {
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.25) 0%, rgba(26, 10, 46, 0.6) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #1a0a2e, 0 6px 0 0 #1a0a2e, 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .step h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin: 0 0 12px 0;
+            text-shadow: 2px 2px 0 #1a0a2e;
+        }
+        .step p { color: #e0e7ff; margin: 0 0 18px 0; line-height: 1.6; font-weight: 700; }
+
+        .screenshot-box {
+            position: relative;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid rgba(251, 191, 36, 0.5);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.2), 0 4px 20px rgba(0,0,0,0.25);
+        }
+        .screenshot-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            background: #0f172a;
+        }
+        .screenshot-placeholder {
+            width: 100%;
+            min-height: 280px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.3) 0%, rgba(26, 10, 46, 0.7) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #93c5fd;
+            font-style: italic;
+            padding: 24px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .arrow-callout {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #1a0a2e, 0 6px 24px rgba(239, 68, 68, 0.6);
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .arrow-callout .arrow-icon { width: 28px; height: 28px; flex-shrink: 0; }
+        .arrow-callout.top-left { top: 16px; left: 16px; }
+        .arrow-callout.top-right { top: 16px; right: 16px; }
+        .arrow-callout.bottom-left { bottom: 16px; left: 16px; }
+        .arrow-callout.bottom-right { bottom: 16px; right: 16px; }
+        .arrow-callout.mid-left { top: 50%; left: 16px; transform: translateY(-50%); }
+        .arrow-callout.mid-right { top: 50%; right: 16px; transform: translateY(-50%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Grįžti į vadovą</a>
+        <h1>HeyGen – Vaizdo įrašai su personažu</h1>
+        <p class="subtitle">Žingsnis po žingsnio su nuotraukomis ir rodyklėmis, ką spausti.</p>
+        <a href="https://app.heygen.com/" target="_blank" class="ext-link">Atidaryti HeyGen →</a>
+
+        <div class="step">
+            <h2>Žingsnis 1: Sukurkite naują projektą</h2>
+            <p>Viršutiniame kairiajame kampe raskite mygtuką <strong>„Create Video“</strong> (Sukurti vaizdo įrašą) ir paspauskite jį.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją čia (pvz. heygen-foto1.jpg). Rodyklė rodo, ką spausti.</div>
+                <div class="arrow-callout top-left">
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    Spauskite čia
+                </div>
+            </div>
+        </div>
+        <div class="step">
+            <h2>Žingsnis 2: Pasirinkite personažą (Avatarą)</h2>
+            <p>Kairiajame meniu paspauskite <strong>„Avatar“</strong>. Išsirinkite norimą modelį ir paspauskite ant jo.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją su „Avatar“ meniu. Rodyklė nurodo, ką pasirinkti.</div>
+                <div class="arrow-callout mid-left">
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    Paspauskite „Avatar“
+                </div>
+            </div>
+        </div>
+        <div class="step">
+            <h2>Žingsnis 3: Įveskite tekstą ir generuokite</h2>
+            <p>Apatinėje dalyje įveskite tekstą (Text Script), viršutiniame dešiniajame kampe paspauskite <strong>„Submit“</strong>.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją su teksto laukeliu ir mygtuku „Submit“.</div>
+                <div class="arrow-callout top-right">
+                    Spauskite „Submit“
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

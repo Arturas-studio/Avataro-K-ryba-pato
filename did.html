@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-ID – Instrukcijos | Super herojų pasaulis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #042f2e 0%, #0d9488 30%, #14b8a6 60%, #2dd4bf 90%, #99f6e4 100%);
+            z-index: -2;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 80% 20%, rgba(26, 10, 46, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(247, 201, 75, 0.2) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .container { max-width: 880px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #0f172a;
+            text-decoration: none;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 12px;
+            border: 2px solid rgba(15, 23, 42, 0.4);
+            transition: all 0.2s;
+        }
+        .back-link:hover { color: #fff; background: rgba(13, 148, 136, 0.8); border-color: #fff; }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 #042f2e, 4px 4px 0 #0d9488;
+        }
+        .subtitle { color: #ccfbf1; margin-bottom: 28px; font-weight: 700; }
+        .ext-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e94560, #ff6b35);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #1a0a2e, 0 6px 24px rgba(233, 69, 96, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ext-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1a0a2e, 0 8px 28px rgba(233, 69, 96, 0.6);
+        }
+
+        .step {
+            background: linear-gradient(145deg, rgba(255,255,255,0.2) 0%, rgba(13, 148, 136, 0.3) 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #042f2e, 0 6px 0 0 #042f2e, 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .step h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            margin: 0 0 12px 0;
+            text-shadow: 2px 2px 0 #042f2e;
+        }
+        .step p { color: #0f172a; margin: 0 0 18px 0; line-height: 1.6; font-weight: 700; }
+
+        .screenshot-box {
+            position: relative;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid rgba(251, 191, 36, 0.6);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.1), 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .screenshot-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            background: #0f172a;
+        }
+        .screenshot-placeholder {
+            width: 100%;
+            min-height: 280px;
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.3) 0%, rgba(4, 47, 46, 0.5) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccfbf1;
+            font-style: italic;
+            padding: 24px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .arrow-callout {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 0 #1a0a2e, 0 6px 24px rgba(239, 68, 68, 0.6);
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .arrow-callout .arrow-icon { width: 28px; height: 28px; flex-shrink: 0; }
+        .arrow-callout.top-left { top: 16px; left: 16px; }
+        .arrow-callout.top-right { top: 16px; right: 16px; }
+        .arrow-callout.bottom-left { bottom: 16px; left: 16px; }
+        .arrow-callout.bottom-right { bottom: 16px; right: 16px; }
+        .arrow-callout.mid-left { top: 50%; left: 16px; transform: translateY(-50%); }
+        .arrow-callout.mid-right { top: 50%; right: 16px; transform: translateY(-50%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Grįžti į vadovą</a>
+        <h1>D-ID – Nuotraukų atgaivinimas</h1>
+        <p class="subtitle">Žingsnis po žingsnio su nuotraukomis ir rodyklėmis, ką spausti.</p>
+        <a href="https://studio.d-id.com/" target="_blank" class="ext-link">Atidaryti D-ID →</a>
+
+        <div class="step">
+            <h2>Žingsnis 1: Įkelkite savo nuotrauką</h2>
+            <p>Paspauskite <strong>„Create Video“</strong>, tada kairėje pusėje pasirinkite <strong>„Add“</strong> (Pridėti), kad įkeltumėte veido nuotrauką.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją čia. Rodyklė nurodo mygtuką „Add“. </div>
+                <div class="arrow-callout mid-left">
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    Spauskite „Add“
+                </div>
+            </div>
+        </div>
+        <div class="step">
+            <h2>Žingsnis 2: Įgarsinimas</h2>
+            <p>Dešinėje pusėje įveskite tekstą (Script) arba įkelkite garso failą (Audio). Pasirinkę kalbą ir balsą, paspauskite <strong>„Generate Video“</strong>.</p>
+            <div class="screenshot-box">
+                <div class="screenshot-placeholder">Įkelkite ekrano kopiją su teksto/garso pasirinkimais ir mygtuku „Generate Video“.</div>
+                <div class="arrow-callout bottom-right">
+                    Spauskite „Generate Video“
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
